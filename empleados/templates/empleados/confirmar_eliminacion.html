@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar empleado | Gestión{% endblock %}
+
+{% block content %}
+  <section class="page-title">
+    <div>
+      <h1>Eliminar empleado</h1>
+      <p>Esta acción no se puede deshacer. Confirma si realmente quieres borrar el registro.</p>
+    </div>
+  </section>
+
+  <div class="card" style="padding: 20px; border-radius: 22px; background: #fff; border: 1px solid var(--line);">
+    <p><strong>{{ object.nombres }} {{ object.apellidos }}</strong></p>
+    <p class="empty-state">DNI: {{ object.dni }} | Cargo: {{ object.cargo }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="footer-actions">
+        <button class="button-danger" type="submit">Sí, eliminar</button>
+        <a class="button-secondary" href="{% url 'empleado-lista' %}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

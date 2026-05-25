@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Empleados | Gestión{% endblock %}
+
+{% block content %}
+  <section class="page-title">
+    <div>
+      <h1>Empleados</h1>
+      <p>Lista básica para crear, editar y eliminar empleados. Pensada para correr sobre SQL Server con una estructura limpia.</p>
+    </div>
+    <a class="button" href="{% url 'empleado-crear' %}">Nuevo empleado</a>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span>Total de empleados</span>
+      <strong>{{ total_empleados }}</strong>
+    </div>
+    <div class="stat">
+      <span>Masa salarial</span>
+      <strong>${{ masa_salarial|floatformat:2 }}</strong>
+    </div>
+    <div class="stat">
+      <span>Filtro activo</span>
+      <strong>{% if busqueda %}{{ busqueda }}{% else %}Ninguno{% endif %}</strong>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <form class="search-form" method="get">
+      <input type="search" name="q" value="{{ busqueda }}" placeholder="Buscar por DNI, nombre o cargo">
+      <button class="button-secondary" type="submit">Buscar</button>
+      {% if busqueda %}
+        <a class="button-secondary" href="{% url 'empleado-lista' %}">Limpiar</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>DNI</th>
+          <th>Nombre completo</th>
+          <th>Cargo</th>
+          <th>Salario</th>
+          <th>Contratación</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for empleado in empleados %}
+          <tr>
+            <td>{{ empleado.dni }}</td>
+            <td>
+              <strong>{{ empleado.nombres }} {{ empleado.apellidos }}</strong><br>
+              <span class="empty-state">{{ empleado.correo|default:'Sin correo' }}</span>
+            </td>
+            <td>{{ empleado.cargo }}</td>
+            <td>${{ empleado.salario|floatformat:2 }}</td>
+            <td>{{ empleado.fecha_contratacion|date:'d/m/Y' }}</td>
+            <td>
+              {% if empleado.activo %}
+                <span class="badge good">Activo</span>
+              {% else %}
+                <span class="badge bad">Inactivo</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="actions">
+                <a class="button-secondary" href="{% url 'empleado-editar' empleado.pk %}">Editar</a>
+                <a class="button-danger" href="{% url 'empleado-eliminar' empleado.pk %}">Eliminar</a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">Todavía no hay empleados registrados. Crea el primero para empezar.</div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+    <nav class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if busqueda %}&q={{ busqueda }}{% endif %}">Anterior</a>
+      {% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if busqueda %}&q={{ busqueda }}{% endif %}">Siguiente</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

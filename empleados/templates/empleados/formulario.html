@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Editar empleado{% else %}Nuevo empleado{% endif %} | Gestión{% endblock %}
+
+{% block content %}
+  <section class="page-title">
+    <div>
+      <h1>{% if object %}Editar empleado{% else %}Nuevo empleado{% endif %}</h1>
+      <p>Captura la información mínima para controlar identificación, cargo y salario.</p>
+    </div>
+  </section>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      {% for field in form %}
+        <div class="field">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <label>{{ field.label }}</label>
+            <div class="checkbox-wrap">
+              {{ field }}
+              <span>Marcar como activo</span>
+            </div>
+          {% else %}
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="footer-actions">
+      <button class="button" type="submit">Guardar</button>
+      <a class="button-secondary" href="{% url 'empleado-lista' %}">Volver</a>
+    </div>
+  </form>
+{% endblock %}

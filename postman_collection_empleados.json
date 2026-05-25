@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "API Empleados Django REST",
+    "_postman_id": "rh-django-empleados-api",
+    "description": "Colección para probar la API REST de empleados sin autenticación, sin paginación y sin CSRF.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar empleados",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/empleados",
+          "host": ["{{base_url}}"],
+          "path": ["api", "empleados"]
+        }
+      }
+    },
+    {
+      "name": "Buscar empleados",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/empleados?search={{search}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "empleados"],
+          "query": [
+            {
+              "key": "search",
+              "value": "{{search}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear empleado",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"123222\",\n  \"nombres\": \"Prueb\",\n  \"apellidos\": \"Prueba\",\n  \"cargo\": \"Admin\",\n  \"salario\": \"10000.00\",\n  \"fecha_contratacion\": \"2026-05-12\",\n  \"telefono\": \"2113\",\n  \"correo\": \"correo@tes.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/empleados",
+          "host": ["{{base_url}}"],
+          "path": ["api", "empleados"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "if (data && data.id) {",
+              "  pm.environment.set('id', data.id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ver detalle de empleado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/empleados/{{id}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "empleados", "{{id}}"]
+        }
+      }
+    },
+    {
+      "name": "Editar empleado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dni\": \"123222\",\n  \"nombres\": \"Prueb Editado\",\n  \"apellidos\": \"Prueba Editado\",\n  \"cargo\": \"Admin Senior\",\n  \"salario\": \"12000.00\",\n  \"fecha_contratacion\": \"2026-05-12\",\n  \"telefono\": \"2113\",\n  \"correo\": \"correo@tes.com\",\n  \"activo\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/empleados/{{id}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "empleados", "{{id}}"]
+        }
+      }
+    },
+    {
+      "name": "Eliminar empleado",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/empleados/{{id}}/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "empleados", "{{id}}"]
+        }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "search",
+      "value": "Prueb",
+      "type": "string"
+    },
+    {
+      "key": "id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
